@@ -318,7 +318,7 @@ The [Ethics Statement](Ethics_Statement.md) adds a privacy table for every data 
 
 | Member | Design notebook | Fall hours |
 | --- | --- | --- |
-| Grady Algire | [algire_notebook.md](Notebooks/algire_notebook.md) |  |
+| Grady Algire | [algire_notebook.md](Notebooks/algire_notebook.md) | 54 |
 | Brady Cooper | [cooper_notebook.md](Notebooks/cooper_notebook.md) |  |
 | Briar Elliot | [elliot_notebook.md](Notebooks/elliot_notebook.md) |  |
 | Dominic Rowland | [rowland_notebook.md](Notebooks/rowland_notebook.md) |  |
