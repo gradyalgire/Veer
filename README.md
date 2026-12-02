@@ -318,11 +318,11 @@ The [Ethics Statement](Ethics_Statement.md) adds a privacy table for every data 
 
 | Member | Design notebook | Fall hours |
 | --- | --- | --- |
-| Grady Algire | [algire_notebook.md](notebooks/algire_notebook.md) |  |
-| Brady Cooper | [cooper_notebook.md](notebooks/cooper_notebook.md) |  |
-| Briar Elliot | [elliot_notebook.md](notebooks/elliot_notebook.md) |  |
-| Dominic Rowland | [rowland_notebook.md](notebooks/rowland_notebook.md) |  |
-| Aiden Ward | [ward_notebook.md](notebooks/ward_notebook.md) |  |
+| Grady Algire | [algire_notebook.md](Notebooks/algire_notebook.md) |  |
+| Brady Cooper | [cooper_notebook.md](Notebooks/cooper_notebook.md) |  |
+| Briar Elliot | [elliot_notebook.md](Notebooks/elliot_notebook.md) |  |
+| Dominic Rowland | [rowland_notebook.md](Notebooks/rowland_notebook.md) |  |
+| Aiden Ward | [ward_notebook.md](Notebooks/ward_notebook.md) |  |
 
 ### 10.5 AI Use
 
