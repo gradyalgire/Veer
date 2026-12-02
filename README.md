@@ -317,7 +317,7 @@ The [Ethics Statement](Ethics_Statement.md) adds a privacy table for every data 
 ### 10.4 Evidence of Effort
 
 | Member | Design notebook | Fall hours |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | Grady Algire | [algire_notebook.md](notebooks/algire_notebook.md) |  |
 | Brady Cooper | [cooper_notebook.md](notebooks/cooper_notebook.md) |  |
 | Briar Elliot | [elliot_notebook.md](notebooks/elliot_notebook.md) |  |
