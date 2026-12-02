@@ -1,19 +1,20 @@
-# Veer Design D0
+# Veer Design Documents (D0, D1, D2)
 
 Team: Grady Algire, Brady Cooper, Briar Elliot, Dominic Rowland, Aiden Ward.
 Advisor: Dr. Jillian Aurisano.
 
-- D0_High_Level_Design.pdf: D0 submission document.
-- D0_High_Level_Design.docx: editable document source.
-- D0_Block_Diagram.drawio, D0_Data_Flow.drawio, and D0_Usage_Flow.drawio: editable diagrams.net files.
-- PNG figures match the PDF.
-- build_sources.py: reproducible document/diagram generator (requires python-docx and Pillow; DejaVu Sans font). Run from repository root.
+The full report is the [repository README](../README.md). The [Technical Specification](../Requirements/Technical_Specification.md) consolidates these designs and is the current version where they differ.
 
-Approval policy is confirmed: explicit spoken okay is required; activate the approved route within 3 seconds after okay ends. Silence leaves the route unchanged. D1 and D2 can sit beside this document.
+| File | What it is |
+| --- | --- |
+| [D0_High_Level_Design.pdf](D0_High_Level_Design.pdf) ([docx](D0_High_Level_Design.docx)) | D0: components C1 to C4, externals E1 to E4, interfaces I1 to I9, decisions D01 to D10 |
+| [D0_Block_Diagram.png](D0_Block_Diagram.png) ([drawio](D0_Block_Diagram.drawio)) | D0 block diagram |
+| [D0_Data_Flow.png](D0_Data_Flow.png) ([drawio](D0_Data_Flow.drawio)) | D0 data flow diagram |
+| [D0_Usage_Flow.png](D0_Usage_Flow.png) ([drawio](D0_Usage_Flow.drawio)) | D0 usage flow diagram |
+| [D1_Detailed_Design_Source.pdf](D1_Detailed_Design_Source.pdf) ([docx](D1_Detailed_Design_Source.docx)) | D1: C2 Speech Understanding and C3 Route Planning data model, algorithms, contracts, and stack |
+| [D2_Detailed_Design.pdf](D2_Detailed_Design.pdf) ([docx](D2_Detailed_Design.docx)) | D2: C1 trip state machine, C4 Usage Monitor, glue components, edge cases EC-01 to EC-34 |
+| [Peer_Review_Notes.md](Peer_Review_Notes.md) | D2 peer review notes and fixes |
 
-From the team repository root:
-```sh
-git add Design_Diagrams
-git commit -m "Add Veer D0 architecture and editable sources"
-```
-The repository was not supplied, so no commit has been performed.
+Approval policy: the driver must say "okay." The approved route goes live within 3 seconds after "okay" ends. Silence leaves the route unchanged (decision D07).
+
+The `.drawio` files open in [diagrams.net](https://app.diagrams.net). PNG figures match the PDFs.

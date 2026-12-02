@@ -4,8 +4,8 @@
 **Advisor:** Dr. Jillian Aurisano\
 **Team:** Grady Algire, Brady Cooper, Briar Elliot, Dominic Rowland, Aiden Ward\
 **Test lead:** Grady Algire\
-**Document version:** 1.0 | November 11, 2026\
-**Traces to:** [Requirements Document](Requirements_Document.md) v1.0 and [Technical Specification](Technical_Specification.md) v1.0 §6 (traceability matrix)
+**Document version:** 1.1 | December 2, 2026\
+**Traces to:** [Requirements Document](Requirements_Document.md) v1.1 and [Technical Specification](Technical_Specification.md) v1.1 §6 (traceability matrix)
 
 ---
 
@@ -14,19 +14,20 @@
 | Version | Date | Change | Author |
 | --- | --- | --- | --- |
 | 1.0 | 2026-11-11 | First test plan. Uses the TC-01 to TC-32 IDs reserved in the traceability matrix. Where a requirement has more than one case, cases are numbered TC-##.1, TC-##.2, TC-##.3 under the same matrix ID, so no matrix row changes. | Team |
+| 1.1 | 2026-12-02 | Owners in §1 and §7 corrected to match the project plan (T6 to T20) and the presentation: C2 is Briar Elliot, C3 is Brady Cooper with Dominic Rowland (weather), and C1 mic, mute, and notifications are Dominic Rowland. Added TC-09 for REQ-09 so every requirement has a test case; REQ-09 now traces to US-06. | Grady Algire |
 
 ---
 
 ## 1. Scope
 
-**In scope.** Every Must and Should requirement in Requirements Document v1.0, across C1 to C4 and the glue components (auth, notifications, configuration, logging). Must requirements are the major requirements and get 3 cases each.
+**In scope.** Every Must and Should requirement in Requirements Document v1.1, across C1 to C4 and the glue components (auth, notifications, configuration, logging). Must requirements are the major requirements and get 3 cases each. REQ-09 (Could) has one case, TC-09, run once T14 is done.
 
 | Component | Owner | Requirements tested |
 | --- | --- | --- |
 | C1 Mobile Navigation | Grady Algire | REQ-03, REQ-04, REQ-15, NFR-02, NFR-07 |
-| C1 mic, mute, notifications | Aiden Ward | REQ-10, REQ-11, REQ-12, REQ-13, NFR-09 |
-| C2 Speech Understanding | Brady Cooper | REQ-02, REQ-06, NFR-01, NFR-11 |
-| C3 Route Planning (incl. weather) | Briar Elliot, Dominic Rowland | REQ-01, REQ-05, REQ-07, REQ-08, NFR-10 |
+| C1 mic, mute, notifications | Dominic Rowland | REQ-10, REQ-11, REQ-12, REQ-13, NFR-09 |
+| C2 Speech Understanding | Briar Elliot | REQ-02, REQ-06, NFR-01, NFR-11 |
+| C3 Route Planning (incl. weather) | Brady Cooper, Dominic Rowland | REQ-01, REQ-05, REQ-07, REQ-08, REQ-09, NFR-10 |
 | C4 Usage Monitor, auth, logging, config | Aiden Ward | REQ-14, NFR-03, NFR-04, NFR-05, NFR-06, NFR-08 |
 | Constraints | Grady Algire, Brady Cooper | CON-01 to CON-06 (inspection) |
 
@@ -34,7 +35,6 @@
 
 | Item | Reason |
 | --- | --- |
-| REQ-09 avoid highways and tolls (TC-09) | Could priority with no user story yet (Q-02). Deferred to after M-23. |
 | All Won't items in Requirements §7 (accounts, web planner, iOS, offline maps, sponsored ranking, custom hardware, weather history, cloud mute, microservices) | Not being built this release. |
 | Google Maps route quality, OpenAI transcription internals, Open-Meteo forecast accuracy, Android OS mic and TTS, Render uptime | Third-party parts. We test how Veer handles their output and failures, not the services themselves. |
 | EC-16 behavior after the 500-event queue fills | Known limitation, design open (Q-05). We test up to 500 queued events only. |
@@ -95,6 +95,7 @@ Risk order: mute and audio privacy (REQ-11, REQ-12, NFR-01), approval (REQ-03), 
 | TC-01.1 | Add a named stop (REQ-01) | 1. S1. 2. Play A-01 "I'm hungry for McDonald's." 3. Read I4 reply in debug log. | Proposal with `selectedPlace` named McDonald's and `extraSeconds` ≤ 600. | Not Run |
 | TC-01.2 | Add a category stop (REQ-01) | 1. S1. 2. Play A-02 "find a gas station." 3. Read I4 reply. | Place is a gas station; `extraSeconds` ≤ 600. | Not Run |
 | TC-01.3 | Edge: only match is too far (REQ-01, EC-09) | 1. S1 with Maps fixture F-FAR (nearest McDonald's adds 900 s). 2. Play A-01. | `no_match`; no proposal; `routeId` unchanged; prompt for another place. | Not Run |
+| TC-09 | Avoid highways and tolls (REQ-09) | 1. S1 with Maps fixture F-HWY (two routes: one uses I-71 and a toll road, one uses only state roads). 2. Play A-11 "avoid highways." 3. Restart S1 and play A-12 "avoid tolls." | Steps 2 and 3: the state-road route is ranked first and proposed. Route changes only after "okay." | Not Run |
 | TC-05 | No match prompt time (REQ-05) | 1. S1 with F-FAR. 2. Play A-01, 20 times. | Prompt starts ≤ 3.0 s after request in 20 of 20. | Not Run |
 | TC-07 | "No" gives next candidate (REQ-07) | 1. TC-01.1 steps 1-2. 2. Play A-04 "no." | A different place is proposed in one sentence. | Not Run |
 | TC-08 | Avoid rain, and warn on stale data (REQ-08) | 1. S1 with weather fixture W-RAIN. 2. Play A-05 "avoid the rain." 3. Repeat with W-STALE. | W-RAIN: chosen route has lowest rain exposure. W-STALE: warning spoken; no claim of avoiding rain. | Not Run |
@@ -183,7 +184,7 @@ Risk order: mute and audio privacy (REQ-11, REQ-12, NFR-01), approval (REQ-03), 
 | Staging | System, load | Render web service + managed PostgreSQL 16, separate from production; real E2 to E4 keys with the $10 test caps; Pixel 7 emulator as above. |
 | Pilot | Acceptance, validation | Team Android phone (Android 14 or later), car mount, team member's car; production build on Render. Parked car at M-20, supervised drives with a non-driving tester at M-23. |
 
-**Test data** (in `test/fixtures/`): audio clips A-01 to A-14 and accuracy set P-01 to P-10 from 3 speakers (16 kHz mono WAV); GPS track R1.gpx; Maps fixtures F-NEAR, F-FAR, F-SPONSOR; weather fixtures W-RAIN, W-STALE; DB seed script `seed_test.sql` (one installation, budget rows at 0%, 79%, 99%). **Network:** emulator set to LTE for normal runs and to offline for TC-11.3 and TC-15.3. **Config:** `config/test.json`, checked in.
+**Test data** (in `test/fixtures/`): audio clips A-01 to A-14 and accuracy set P-01 to P-10 from 3 speakers (16 kHz mono WAV); GPS track R1.gpx; Maps fixtures F-NEAR, F-FAR, F-SPONSOR, F-HWY; weather fixtures W-RAIN, W-STALE; DB seed script `seed_test.sql` (one installation, budget rows at 0%, 79%, 99%). **Network:** emulator set to LTE for normal runs and to offline for TC-11.3 and TC-15.3. **Config:** `config/test.json`, checked in.
 
 ---
 
@@ -206,10 +207,10 @@ Milestones are from the Week 8 plan.
 | M-10 Nov 11 | This plan submitted | Grady Algire | Test_Plan.md in repo |
 | M-15 Dec 2 | Unit tests and CI for config and C4 tables (TC-21, TC-23) | Aiden Ward | Green GitHub Actions run |
 | M-17 Feb 1 | Unit + integration: auth and logging (TC-18, TC-20) | Aiden Ward | CI run; test log |
-| M-18 Feb 12 | Integration: C2 (TC-02, TC-06, TC-16); first TC-26 run | Brady Cooper | CI run; accuracy sheet |
-| M-19 Feb 15 | Integration: C3 (TC-01, TC-05, TC-07, TC-08) | Briar Elliot, Dominic Rowland | CI run; test log |
-| M-20 Mar 3 | System in parked car: mute, approval, guidance (TC-03, TC-04, TC-10 to TC-13, TC-15, TC-22, TC-24); first validation sessions | Aiden Ward, Grady Algire | Test log; screen recordings; validation notes |
-| M-21 Mar 15 | System: full edge-case suite and load (TC-17, TC-25, TC-26) | Each component owner | Edge-case report; k6 report |
+| M-18 Feb 12 | Integration: C2 (TC-02, TC-06, TC-16); first TC-26 run | Briar Elliot | CI run; accuracy sheet |
+| M-19 Feb 15 | Integration: C3 (TC-01, TC-05, TC-07, TC-08) | Brady Cooper, Dominic Rowland | CI run; test log |
+| M-20 Mar 3 | System in parked car: mute, approval, guidance (TC-03, TC-04, TC-10 to TC-13, TC-15, TC-22, TC-24); first validation sessions | Dominic Rowland, Grady Algire | Test log; screen recordings; validation notes |
+| M-21 Mar 15 | System: full edge-case suite and load (TC-17, TC-25, TC-26); avoid highways and tolls (TC-09) | Each component owner | Edge-case report; k6 report |
 | M-22 Mar 16 | System: usage and caps (TC-14, TC-19) | Aiden Ward | Test log; alert email |
 | M-23 Apr 2 | Acceptance: supervised drives and advisor review; constraints (TC-27 to TC-32) | Grady Algire | Drive log; validation results; defect list |
 | M-24 Apr 8 | Full regression on the v1.0 tag | Grady Algire | Test results table |

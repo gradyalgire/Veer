@@ -3,7 +3,7 @@
 **Course:** Computer Science Senior Design I\
 **Advisor:** Dr. Jillian Aurisano\
 **Team:** Grady Algire, Brady Cooper, Briar Elliot, Dominic Rowland, Aiden Ward\
-**Document version:** 1.0 | October 30, 2026
+**Document version:** 1.1 | December 2, 2026
 
 ---
 
@@ -15,12 +15,13 @@
 | 0.2 | 2026-10-02 | D0: explicit spoken "okay" required; silence no longer approves a route (decision D07). Supersedes UC-01 step 6. | Team |
 | 0.3 | 2026-10-13 | D2: non-functional requirements NFR-01 to NFR-09 and MoSCoW priorities for stories and acceptance criteria (D2 §4). | Team |
 | 1.0 | 2026-10-30 | Consolidated into this document. Functional requirements given stable REQ-## IDs; acceptance criteria restated as requirements; NFR-01 to NFR-09 kept with their D2 IDs and given thresholds; NFR-10 (performance) and NFR-11 (speech accuracy) added; constraints given CON-## IDs. Priorities rebalanced so Must is half of the set: REQ-02, REQ-04, REQ-05, REQ-14, and NFR-09 moved from Must (D2) to Should, because each is either covered by another Must or not needed for a working first demo. Usage retention of 90 days / 12 months approved (closes G-05). | Aiden Ward |
+| 1.1 | 2026-12-02 | Added US-06 (avoid highways and tolls) to User_Stories.md and set it as the source of REQ-09 (closes Q-02). Fixed UC-01 step 6 so silence no longer approves a route (closes Q-04). No requirement text or priority changed. | Grady Algire |
 
 ---
 
 ## 2. Purpose and Scope
 
-**Purpose.** This document states what Veer must do and for whom. It is the single list of requirements that the Technical Specification (Technical_Specification.md) traces to and that the Week 10 test plan verifies. It adds no new design.
+**Purpose.** This document states what Veer must do and for whom. It is the single list of requirements that the Technical Specification (Technical_Specification.md) traces to and that the Test Plan (Test_Plan.md) verifies. It adds no new design.
 
 **Product.** Veer is an Android navigation app for a driver using a phone mounted in their own car. The driver speaks requests such as "I'm hungry for McDonald's" or "avoid the rain." Veer turns each request into a typed routing constraint, proposes a revised route, reads back a one-sentence summary, and switches routes only after the driver says "okay." Raw audio is never stored, and a passenger can mute the microphone with one tap.
 
@@ -46,6 +47,7 @@ From User_Stories.md (Week 4).
 | --- | --- | --- | --- |
 | Primary | Driver | Add a food stop by saying what they want, without leaving the route by more than a few minutes. | US-01 |
 | Primary | Driver | Tell Veer to avoid rain and spend less time driving in bad weather. | US-02 |
+| Primary | Driver | Avoid highways or tolls without touching the screen. | US-06 |
 | Secondary | Veer development team | See how many AI and Maps calls each trip uses, to stay within budget. | US-03 |
 | Secondary | Google Maps Platform | Routes and places used within its terms (caching, base map). | CON-04 |
 | Hidden | Passenger | Know when the app is listening and be able to stop it. | US-04 |
@@ -102,7 +104,7 @@ Verification methods: **T** = test, **D** = demonstration, **I** = inspection, *
 | REQ-06 | The system shall, when speech cannot be turned into an allow-listed constraint, keep the active route and ask the driver to repeat within 2 seconds after speech ends. | Must | US-05; AC-01.4 | T |
 | REQ-07 | The system shall, when the driver says "no" to a proposal, offer the next-best candidate in one sentence. | Should | US-01 (UC-01 alternate flow) | T |
 | REQ-08 | The system shall, when the driver asks to avoid rain, rank candidate routes by lower precipitation exposure within the configured weather detour limit, and shall warn rather than claim avoidance when weather data is unavailable or stale. | Should | US-02 | T (replayed weather data) |
-| REQ-09 | The system shall apply spoken "avoid highways" and "avoid tolls" requests by ranking routes that satisfy the flag ahead of routes that do not. | Could | Project_Description.md first-release scope (no story yet; see Q-02) | T |
+| REQ-09 | The system shall apply spoken "avoid highways" and "avoid tolls" requests by ranking routes that satisfy the flag ahead of routes that do not. | Could | US-06; Project_Description.md first-release scope | T |
 | REQ-10 | The system shall show the mic state (listening, muted, or error) on screen and in the trip notification for 100% of the time a trip is active. | Must | US-04 | I, D |
 | REQ-11 | The system shall stop the microphone within 1 second of a mute tap or a locally recognized "Veer, stop listening," and then show muted. | Must | US-04; AC-02.1 | T |
 | REQ-12 | The system shall, if the microphone has not stopped, force-stop it within 2 seconds of the original mute request, show an error, and send or store 0 seconds of audio captured after the request. | Must | US-04; AC-02.2 | T |
@@ -194,7 +196,7 @@ From Constraints_Essay.md (Week 3). The Technical Specification §5 states what 
 | G-07 | Monthly spending cap amounts for AI, Maps, and weather. | NFR-04 | Aiden Ward (T25) | 2027-02-25 |
 | G-08 | Audio encoding and wire format for I2/I3. | NFR-10 | Briar Elliot (T6) | 2026-11-11 |
 | Q-01 | Must set rebalanced in v1.0 (Section 7). Revisit if a Should becomes blocking. | All | Team | 2027-01-11 (start of build) |
-| Q-02 | Add a user story for avoiding highways and tolls (REQ-09), which is in the project scope but has no story. | REQ-09 | Brady Cooper | 2026-11-11 |
+| Q-02 | Add a user story for avoiding highways and tolls (REQ-09). Closed in v1.1: US-06 added. | REQ-09 | Brady Cooper | Closed 2026-12-02 |
 | Q-03 | Check the NFR-10 latency targets against first OpenAI and Google Maps measurements. | NFR-10 | Briar Elliot, Brady Cooper | 2027-02-12 (M-18) |
-| Q-04 | User_Stories.md UC-01 step 6 still lets silence approve a route, which D07 superseded. Update the use case. | REQ-03 | Aiden Ward | 2026-11-11 |
+| Q-04 | User_Stories.md UC-01 step 6 let silence approve a route, which D07 superseded. Closed in v1.1: step 6 updated. | REQ-03 | Aiden Ward | Closed 2026-12-02 |
 | Q-05 | What happens when C4's 500-event queue fills during a database outage (D2 §3.4)? | NFR-04 | Aiden Ward | 2027-02-15 (T22) |

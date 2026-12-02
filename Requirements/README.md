@@ -1,21 +1,14 @@
-# Veer
-CS Senior Design Project
+# Veer Requirements, Specification, and Test Plan
 
-## 1. Overview
+Team: Grady Algire, Brady Cooper, Briar Elliot, Dominic Rowland, Aiden Ward.
+Advisor: Dr. Jillian Aurisano.
 
-Veer is a voice-first Android navigation app. The driver speaks requests such as adding a food stop or avoiding rain, and Veer turns them into routing constraints, proposes a new route, and switches only after the driver says "okay." See [Project_Description.md](Project_Description.md).
+These three documents go together. Requirement IDs (REQ, NFR, CON) are set in the Requirements Document, traced to design in the Technical Specification, and tested in the Test Plan. The full report is the [repository README](../README.md).
 
-## 2. Team
+| Document | Version | What it holds |
+| --- | --- | --- |
+| [Requirements_Document.md](Requirements_Document.md) ([PDF](Requirements_Document.pdf)) | 1.1 | Scope, stakeholders, glossary, REQ-01 to REQ-15, NFR-01 to NFR-11, MoSCoW, CON-01 to CON-06, open questions |
+| [Technical_Specification.md](Technical_Specification.md) ([PDF](Technical_Specification.pdf)) | 1.1 | Architecture, interfaces I1 to I9, endpoints, payloads, database schema, stack, constraints, traceability matrix (§6) |
+| [Test_Plan.md](Test_Plan.md) ([PDF](Test_Plan.pdf)) | 1.1 | Scope, V&V strategy, success criteria, test cases TC-01 to TC-32, environment, schedule |
 
-Grady Algire, Brady Cooper, Briar Elliot, Dominic Rowland, Aiden Ward. Advisor: Dr. Jillian Aurisano.
-
-## 3. Project Documents
-
-- [Project_Description.md](Project_Description.md): project overview and scope
-- [Constraints_Essay.md](Constraints_Essay.md): economic, security, legal, and ethical constraints
-- [User_Stories.md](User_Stories.md): stakeholders, user stories, use cases, acceptance criteria
-- [Design_Diagrams/](Design_Diagrams/): D0 high-level design, D1 and D2 detailed design, peer review notes
-- [Planning/](Planning/): task list, timeline, effort matrix, risk register
-- [Requirements_Document.md](Requirements_Document.md): requirements with REQ, NFR, and CON IDs
-- [Technical_Specification.md](Technical_Specification.md): architecture, interfaces, stack, constraints, traceability matrix
-- [Professional Biographies/](Professional%20Biographies/): team member biographies
+The PDFs are exports of the Markdown files. Re-export them after any change so they match.

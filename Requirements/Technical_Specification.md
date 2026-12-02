@@ -3,8 +3,8 @@
 **Course:** Computer Science Senior Design I\
 **Advisor:** Dr. Jillian Aurisano\
 **Team:** Grady Algire, Brady Cooper, Briar Elliot, Dominic Rowland, Aiden Ward\
-**Document version:** 1.0 | October 30, 2026\
-**Traces to:** [Requirements Document](Requirements_Document.md) **version 1.0** (October 30, 2026)
+**Document version:** 1.1 | December 2, 2026\
+**Traces to:** [Requirements Document](Requirements_Document.md) **version 1.1** (December 2, 2026) and [Test Plan](Test_Plan.md) **version 1.1**
 
 ---
 
@@ -16,18 +16,19 @@
 | D1 1.1 | 2026-10-08 | C2 and C3 detailed: data model, allow-list validation, filter-then-rank selection, I2/I4 contracts, technology stack. | Team |
 | D2 1.2 | 2026-10-13 | C1 state machine, C4, and glue components. I1 split into I1a/I1b/I1c and approval replies moved to I2 (R-04): D0's I1 mixed unrelated jobs and could not be tested alone. UsageEvent fields renamed (provider → service, attemptedAt → occurredAt, outcome values ok/error/throttled) and estCost added. MuteError exit and network/GPS-loss edge cases (EC-33, EC-34) added after peer review. | Team |
 | 1.0 | 2026-10-30 | Consolidated D0 to D2 into this specification, traced to Requirements Document v1.0. Two small changes since the Week 7 review: (1) auth, config, and usage endpoints now use the `/api/v1/` prefix, because D1 §5.4 requires it for every endpoint and D2 had left it off; (2) the I2 speech stream path is fixed as `/api/v1/trips/{tripId}/speech` so C1 and C2 can be built against it (audio encoding stays open under G-08). GitHub Actions selected for CI. | Aiden Ward |
+| 1.1 | 2026-12-02 | §6 matrix rebuilt from Requirements v1.1 and Test Plan v1.1: added Priority and Component columns (C1 to C4 and glue names match D2), and replaced the reserved TC-## IDs with the real test case IDs. REQ-09 now has TC-09. Fixed links to the D0 to D2 files, which pointed inside Requirements/. No design change. | Grady Algire |
 
 ---
 
 ## 2. Architecture Summary
 
-Veer is a client-server system with a layered backend and a pipeline for speech ([D0 Block Diagram](Design_Diagrams/D0_Block_Diagram.png); full design in [D0](Design_Diagrams/D0_High_Level_Design.pdf), [D1](Design_Diagrams/D1_Detailed_Design_Source.pdf), and [D2](Design_Diagrams/D2_Detailed_Design.pdf)).
+Veer is a client-server system with a layered backend and a pipeline for speech ([D0 Block Diagram](../Design_Diagrams/D0_Block_Diagram.png); full design in [D0](../Design_Diagrams/D0_High_Level_Design.pdf), [D1](../Design_Diagrams/D1_Detailed_Design_Source.pdf), and [D2](../Design_Diagrams/D2_Detailed_Design.pdf)).
 
 **Components.** **C1 Mobile Navigation** is the Android app. It is the only component that can change the active route or control the microphone, and it runs the trip state machine (D2 Figure 1). The backend holds three logical modules: **C2 Speech Understanding** turns an utterance into a validated, allow-listed constraint; **C3 Route Planning** turns constraints into a route proposal by filtering then ranking candidates; **C4 Usage Monitor** counts and caps provider calls. Four glue components support them: authentication, notifications, configuration, and logging. External dependencies are **E1** Android, **E2** OpenAI, **E3** Google Maps Platform, and **E4** Open-Meteo.
 
 **Deployment.** C1 installs on the driver's own phone. C2, C3, C4, and the glue components run as one Node.js/TypeScript service on Render with a managed PostgreSQL database. They are modules in one service, not microservices (D0 §6). Provider API keys exist only on the server.
 
-**Data flow** ([D0 Data Flow](Design_Diagrams/D0_Data_Flow.png), [D0 Usage Flow](Design_Diagrams/D0_Usage_Flow.png)).
+**Data flow** ([D0 Data Flow](../Design_Diagrams/D0_Data_Flow.png), [D0 Usage Flow](../Design_Diagrams/D0_Usage_Flow.png)).
 
 - *Speech to route.* C1 buffers an utterance in memory (I1a) and streams it to C2 (I2). C2 gets a transcript and candidate constraint from E2 (I3), checks it against the allow-list, and returns it. C1 sends the constraint with trip context to C3 (I4). C3 fetches routes and places from E3 (I5) and, for rain, weather from E4 (I6), then returns a proposal. C1 speaks a confirmation of 15 words or fewer, waits for "okay" (interpreted by C2 over I2), and activates the route within 3 seconds. Audio is discarded after each step.
 - *Mute.* A tap or the local phrase "Veer, stop listening" closes the send gate, clears the buffer, cancels in-flight requests, and stops the mic on the phone. No network call is involved.
@@ -198,48 +199,48 @@ The cap check is one atomic statement that refuses to pass the cap (D2 R-07), fo
 
 ## 6. Traceability Matrix
 
-Every REQ, NFR, and CON in Requirements Document v1.0 has one row. No row is orphaned. Test case IDs TC-01 to TC-32 are reserved for the Week 10 test plan, one per row.
+Every REQ, NFR, and CON in Requirements Document v1.1 has one row, and every row has at least one test case in Test Plan v1.1. Every test case names the row it verifies, so no test is orphaned either. Component names match D2 and §2 of this document. The same matrix is in Section 3 of the repository README.
 
-| Req ID | Description | Design Component (D0/D1/D2) | Status | Test Case |
-| ------ | ----------- | --------------------------- | ------ | --------- |
-| REQ-01 | Add a stop by voice, detour ≤ 600 s | D1 §3.2 filter-then-rank; C2 add_waypoint; I4; I5 | Designed | TC-01 |
-| REQ-02 | Confirmation ≤ 15 words | RouteProposal.confirmationText; config confirmation.maxWords; D2 EC-05 | Designed | TC-02 |
-| REQ-03 | Activate only after "okay" | D2 Figure 1 AwaitingApproval; onApprovalReply; D0 D07 | Designed | TC-03 |
-| REQ-04 | Route active ≤ 3 s after "okay" | D2 Figure 1 Activating; activation.maxSec; D1 §3.2 proposal prepared before approval | Designed | TC-04 |
-| REQ-05 | No match: keep route, prompt ≤ 3 s | C3 no_match; D2 EC-09; C1 Recovery | Designed | TC-05 |
-| REQ-06 | Unparseable: keep route, prompt ≤ 2 s | D1 §3.1 allow-list validation; unclear_speech; D2 EC-07; recovery.promptSec | Designed | TC-06 |
-| REQ-07 | "No" gives next candidate | D2 Figure 1 AwaitingApproval → Planning; I4 | Designed | TC-07 |
-| REQ-08 | Avoid rain, warn if no data | D1 §3.2 weather ranking; I6; E4; weather.* config; D2 EC-12 | Designed | TC-08 |
-| REQ-09 | Avoid highways and tolls | D1 §3.2 avoidance flags; I5 avoidHighways/avoidTolls | Designed | TC-09 |
-| REQ-10 | Mic state always shown | D2 TripSession.micState; I1a; foreground notification (§2.3.2) | Designed | TC-10 |
-| REQ-11 | Mute ≤ 1 s by tap or voice | D2 mute(); I1a; D0 D02; Figure 1 Muted | Designed | TC-11 |
-| REQ-12 | Force-stop ≤ 2 s, 0 s post-mute audio | D2 MuteError; AudioBuffer; EC-04 | Designed | TC-12 |
-| REQ-13 | Unmute by tap only | D2 unmute(); Figure 1 Muted → Listening | Designed | TC-13 |
-| REQ-14 | Per-trip usage counts and report | D2 §2.2 UsageEvent, TripUsage, recordUsage; I7, I8, I9 | Designed | TC-14 |
-| REQ-15 | Turn-by-turn spoken guidance | D0 C1; I1b, I1c; I5 RouteStep | Designed | TC-15 |
-| NFR-01 | 0 raw audio files; no-retention provider | D2 AudioBuffer; logging redaction; D0 D03; I3 provider gate | Designed | TC-16 |
-| NFR-02 | Keep route on any failure | D2 Figure 1 Recovery; EC-01 to EC-34; D0 D08 | Designed | TC-17 |
-| NFR-03 | No keys in app; Keystore; 1 h tokens | D2 §2.3.1 Installation, /api/v1/auth/register, /api/v1/auth/refresh | Designed | TC-18 |
-| NFR-04 | Alert at 80%, deny at 100%, no overrun | D2 §2.2 MonthlyBudget, checkQuota; R-07; EC-13, EC-14 | Designed | TC-19 |
-| NFR-05 | JSON logs with no private data | D2 §2.3.4 logger, requestId, redaction filter; EC-29 | Designed | TC-20 |
-| NFR-06 | All tunables in validated config | D2 §2.3.3 config schema; GET /api/v1/config/client; EC-25 to EC-28 | Designed | TC-21 |
-| NFR-07 | ≤ 15-word replies; no taps while moving | D0 D09; confirmation.maxWords; I1c; notifyDriver | Designed | TC-22 |
-| NFR-08 | 90-day / 12-month retention | D2 §2.2 retention job; retention.* config | Designed | TC-23 |
-| NFR-09 | Mic and network work in background | D2 §2.3.2 foreground notification; I1a | Designed | TC-24 |
-| NFR-10 | p95 latency for I2 and I4 under load | D1 §3.1 and §3.2 complexity and timeouts; timeout.interpretSec, planSec | Planned | TC-25 |
-| NFR-11 | ≥ 8 of 10 phrases correct, with accents | D1 §3.1 allow-list validation; task T10; milestone M-18 | Planned | TC-26 |
-| CON-01 | Team-funded, existing phone | D0 §6 project constraints; D01; C4 caps | Designed | TC-27 |
-| CON-02 | No raw audio; indicator and mute | D0 D02, D03; D2 AudioBuffer, mute() | Designed | TC-28 |
-| CON-03 | Voice-only use while moving | D0 D07; D2 I1c | Designed | TC-29 |
-| CON-04 | Google Maps caching and base-map terms | D0 D05; D1 §6.5 | Designed | TC-30 |
-| CON-05 | One short sentence per reply | D0 D09; D2 EC-05 | Designed | TC-31 |
-| CON-06 | Rank by preference and detour only | D0 D10; D1 §3.2 filter-then-rank | Designed | TC-32 |
+| Req ID | Description | Priority | Component (D2 / Spec name) | Design element (D0/D1/D2) | Test cases | Status |
+| ------ | ----------- | -------- | -------------------------- | ------------------------- | ---------- | ------ |
+| REQ-01 | Add a stop by voice, detour ≤ 600 s | Must | C3 Route Planning; C2 Speech Understanding | D1 §3.2 filter-then-rank; C2 add_waypoint; I4; I5 | TC-01.1, TC-01.2, TC-01.3 | Designed |
+| REQ-02 | Confirmation ≤ 15 words | Should | C3 Route Planning; C1 Mobile Navigation | RouteProposal.confirmationText; config confirmation.maxWords; D2 EC-05 | TC-02 | Designed |
+| REQ-03 | Activate only after "okay" | Must | C1 Mobile Navigation; C2 Speech Understanding | D2 Figure 1 AwaitingApproval; onApprovalReply; D0 D07 | TC-03.1, TC-03.2, TC-03.3 | Designed |
+| REQ-04 | Route active ≤ 3 s after "okay" | Should | C1 Mobile Navigation | D2 Figure 1 Activating; activation.maxSec; D1 §3.2 proposal prepared before approval | TC-04 | Designed |
+| REQ-05 | No match: keep route, prompt ≤ 3 s | Should | C3 Route Planning; C1 Mobile Navigation | C3 no_match; D2 EC-09; C1 Recovery | TC-05 | Designed |
+| REQ-06 | Unparseable: keep route, prompt ≤ 2 s | Must | C2 Speech Understanding; C1 Mobile Navigation | D1 §3.1 allow-list validation; unclear_speech; D2 EC-07; recovery.promptSec | TC-06.1, TC-06.2, TC-06.3 | Designed |
+| REQ-07 | "No" gives next candidate | Should | C3 Route Planning; C2 Speech Understanding | D2 Figure 1 AwaitingApproval → Planning; I4 | TC-07 | Designed |
+| REQ-08 | Avoid rain, warn if no data | Should | C3 Route Planning | D1 §3.2 weather ranking; I6; E4; weather.* config; D2 EC-12 | TC-08 | Designed |
+| REQ-09 | Avoid highways and tolls | Could | C3 Route Planning | D1 §3.2 avoidance flags; I5 avoidHighways/avoidTolls | TC-09 | Designed |
+| REQ-10 | Mic state always shown | Must | C1 Mobile Navigation; Notifications | D2 TripSession.micState; I1a; foreground notification (§2.3.2) | TC-10.1, TC-10.2, TC-10.3 | Designed |
+| REQ-11 | Mute ≤ 1 s by tap or voice | Must | C1 Mobile Navigation | D2 mute(); I1a; D0 D02; Figure 1 Muted | TC-11.1, TC-11.2, TC-11.3 | Designed |
+| REQ-12 | Force-stop ≤ 2 s, 0 s post-mute audio | Must | C1 Mobile Navigation | D2 MuteError; AudioBuffer; EC-04 | TC-12.1, TC-12.2, TC-12.3 | Designed |
+| REQ-13 | Unmute by tap only | Should | C1 Mobile Navigation | D2 unmute(); Figure 1 Muted → Listening | TC-13 | Designed |
+| REQ-14 | Per-trip usage counts and report | Should | C4 Usage Monitor | D2 §2.2 UsageEvent, TripUsage, recordUsage; I7, I8, I9 | TC-14 | Designed |
+| REQ-15 | Turn-by-turn spoken guidance | Must | C1 Mobile Navigation | D0 C1; I1b, I1c; I5 RouteStep | TC-15.1, TC-15.2, TC-15.3 | Designed |
+| NFR-01 | 0 raw audio files; no-retention provider | Must | C1 Mobile Navigation; C2 Speech Understanding; Logging | D2 AudioBuffer; logging redaction; D0 D03; I3 provider gate | TC-16.1, TC-16.2, TC-16.3 | Designed |
+| NFR-02 | Keep route on any failure | Must | C1 Mobile Navigation | D2 Figure 1 Recovery; EC-01 to EC-34; D0 D08 | TC-17.1, TC-17.2, TC-17.3 | Designed |
+| NFR-03 | No keys in app; Keystore; 1 h tokens | Must | Authentication | D2 §2.3.1 Installation, /api/v1/auth/register, /api/v1/auth/refresh | TC-18.1, TC-18.2, TC-18.3 | Designed |
+| NFR-04 | Alert at 80%, deny at 100%, no overrun | Must | C4 Usage Monitor; Notifications | D2 §2.2 MonthlyBudget, checkQuota; R-07; EC-13, EC-14 | TC-19.1, TC-19.2, TC-19.3 | Designed |
+| NFR-05 | JSON logs with no private data | Should | Logging | D2 §2.3.4 logger, requestId, redaction filter; EC-29 | TC-20 | Designed |
+| NFR-06 | All tunables in validated config | Should | Configuration | D2 §2.3.3 config schema; GET /api/v1/config/client; EC-25 to EC-28 | TC-21 | Designed |
+| NFR-07 | ≤ 15-word replies; no taps while moving | Must | C1 Mobile Navigation; C3 Route Planning | D0 D09; confirmation.maxWords; I1c; notifyDriver | TC-22.1, TC-22.2, TC-22.3 | Designed |
+| NFR-08 | 90-day / 12-month retention | Should | C4 Usage Monitor | D2 §2.2 retention job; retention.* config | TC-23 | Designed |
+| NFR-09 | Mic and network work in background | Should | C1 Mobile Navigation; Notifications | D2 §2.3.2 foreground notification; I1a | TC-24 | Designed |
+| NFR-10 | p95 latency for I2 and I4 under load | Should | C2 Speech Understanding; C3 Route Planning | D1 §3.1 and §3.2 complexity and timeouts; timeout.interpretSec, planSec | TC-25 | Planned |
+| NFR-11 | ≥ 8 of 10 phrases correct, with accents | Should | C2 Speech Understanding | D1 §3.1 allow-list validation; task T10; milestone M-18 | TC-26 | Planned |
+| CON-01 | Team-funded, existing phone | Constraint | C4 Usage Monitor | D0 §6 project constraints; D01; C4 caps | TC-27 | Designed |
+| CON-02 | No raw audio; indicator and mute | Constraint | C1 Mobile Navigation; C2 Speech Understanding | D0 D02, D03; D2 AudioBuffer, mute() | TC-28 | Designed |
+| CON-03 | Voice-only use while moving | Constraint | C1 Mobile Navigation | D0 D07; D2 I1c | TC-29 | Designed |
+| CON-04 | Google Maps caching and base-map terms | Constraint | C3 Route Planning | D0 D05; D1 §6.5 | TC-30 | Designed |
+| CON-05 | One short sentence per reply | Constraint | C1 Mobile Navigation; C3 Route Planning | D0 D09; D2 EC-05 | TC-31 | Designed |
+| CON-06 | Rank by preference and detour only | Constraint | C3 Route Planning | D0 D10; D1 §3.2 filter-then-rank | TC-32 | Designed |
 
 ---
 
 ## 7. Advisor Review Record
 
-Fill this in after the review meeting with Dr. Aurisano, then add a v1.1 row to both change logs listing each edit the review produced.
+Fill this in after the review meeting with Dr. Aurisano, then add a new row to both change logs listing each edit the review produced. If no review meeting happened, delete this section.
 
 | Item | Record |
 | --- | --- |

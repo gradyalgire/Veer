@@ -47,6 +47,11 @@ As a driver with a strong accent,
 I want Veer to confirm what it heard before changing my route,
 so that a misheard request doesn't send me the wrong way.
 
+**US-06 (Driver):**
+As a driver who wants to skip highways or tolls,
+I want to tell Veer to avoid them,
+so that I can change my route without touching the screen.
+
 ---
 
 ## INVEST Self-Check
@@ -58,6 +63,7 @@ so that a misheard request doesn't send me the wrong way.
 | US-03 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | US-04 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | US-05 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| US-06 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ---
 
@@ -82,7 +88,7 @@ so that a misheard request doesn't send me the wrong way.
 3. System searches for McDonald's locations near the route.
 4. System picks the one with the lowest detour time.
 5. System says a one-sentence confirmation, e.g. "Adding McDonald's, 4 minutes extra."
-6. Driver says nothing or "okay."
+6. Driver says "okay." Silence or an unclear reply keeps the current route (decision D07).
 7. System inserts the stop and updates turn-by-turn directions.
 8. System deletes the raw audio.
 

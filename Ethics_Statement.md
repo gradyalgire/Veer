@@ -22,7 +22,7 @@ Every row below is a data item that crosses an arrow on the D0 data flow diagram
 | Audio sent to OpenAI (I3) | C2 | Transcribe and read intent | Written no-retention setting from the provider (G-03) | Not stored by Veer | OpenAI, under our API key | Provider keeps no audio. Written proof is still open, due Nov 11, 2026 |
 | Transcript and intent (I2, I3) | OpenAI reply via C2 | Check against the allow-list | Same as raw audio | Memory during the step | C2 | Cleared at trip end |
 | Constraint (type, place name, max detour) | Driver's speech via C2 | Change the route | Driver asked for it by voice | Memory for the trip | C1, C3 | Cleared at trip end |
-| Driver location (lat, lon, accuracy, time) | Phone GPS (I1b) | Guidance and ranking |  location permission | Phone memory; sent in each route request | C1, C3; origin sent to Google Maps and Open-Meteo | Not kept in our database. Cleared at trip end |
+| Driver location (lat, lon, accuracy, time) | Phone GPS (I1b) | Guidance and ranking | Android location permission | Phone memory; sent in each route request | C1, C3; origin sent to Google Maps and Open-Meteo | Not kept in our database. Cleared at trip end |
 | Destination and place results (I5) | Driver's entry; Google Maps | Routing | Driver picks destination before driving | Phone memory; provider place data cached 30 days at most (CON-04) | C1, C3 | Trip end; place cache 30 days at most |
 | Weather request (location, time, I6) | C3 | Rain avoidance | Covered by location permission | Not stored by us | Open-Meteo | Open-Meteo's own retention not yet checked |
 | Route proposal and warnings (I4 reply) | C3 | Show and read the route | Derived from the above | Phone memory | C1 | Trip end |
@@ -47,9 +47,9 @@ The repo has no application code yet. The mechanisms below come from the Technic
  
 **Default credentials.** No default password or admin account is created. The only admin key is for the usage report (I9). It is set in an environment variable, and the server should refuse to start without it (NFR-06).
  
-**Unauthenticated endpoints.** Every endpoint needs an access token except register and refresh. Register is rate-limited per IP and returns 429 when it is hit too often. Access tokens last 3600 seconds (1 hour). Refresh tokens are stored only as hashes in PostgreSQL. The raw token stays in  Keystore. A revoked install gets 403 `token_revoked`.
+**Unauthenticated endpoints.** Every endpoint needs an access token except register and refresh. Register is rate-limited per IP and returns 429 when it is hit too often. Access tokens last 3600 seconds (1 hour). Refresh tokens are stored only as hashes in PostgreSQL. The raw token stays in the Android Keystore. A revoked install gets 403 `token_revoked`.
  
-**Secrets in source control.** OpenAI and Google keys live only in Render environment variables. No key goes into the  app. We searched the full git history (all 27 commits, all branches, full clone) for:
+**Secrets in source control.** OpenAI and Google keys live only in Render environment variables. No key goes into the Android app. We searched the full git history (all 27 commits, all branches, full clone) for:
  
 - OpenAI, Google, and AWS key patterns
 - private key blocks
@@ -86,7 +86,7 @@ The repo has no package or build files yet, so this list comes from Technical Sp
 | TypeScript | Not pinned | Apache-2.0 | Permissive | Keep notices; include NOTICE if one ships |
 | Kotlin | Not pinned | Apache-2.0 | Permissive | Keep notices |
 | PostgreSQL (via Render) | Managed | PostgreSQL | Permissive | None for hosted use |
-|  SDK | Not pinned | Not SPDX.  SDK terms | Proprietary | Accept Google's terms; do not redistribute the SDK |
+| Android SDK | Not pinned | Not SPDX. Android SDK terms | Proprietary | Accept Google's terms; do not redistribute the SDK |
 | Google Maps Platform | API | Not SPDX. Google Maps Platform terms | Proprietary | Use our key; cache place data 30 days at most; show Google attribution; no competing base map (CON-04) |
 | OpenAI API | API | Not SPDX. OpenAI terms | Proprietary | Use no-retention setting (G-03); pay per use |
 | Open-Meteo weather data | API | CC-BY-4.0 | Permissive, with attribution | Credit "Weather data by Open-Meteo.com" with a link |
@@ -133,6 +133,7 @@ Syllabus policy: "Generative AI tools may be used for drafting and code assistan
 | ChatGPT | Briar Elliot | Formatted Markdown tables for the Technical Specification | Generally OK | Table contents compared to the original notes |
 | ChatGPT | Dominic Rowland | Drafted README template headings | Generally OK | Edited by hand to match the repo |
 | Claude | Aiden Ward | Summarized official API docs for team reference | Generally OK | Summary checked against the official docs |
+| Claude | Grady Algire | Final design report (Dec 2026): drafted README structure and summaries of team documents, rebuilt the traceability matrix from team IDs, found mismatched owners and stale text | Generally OK | Every summary checked against the source document; matrix IDs checked by script and by hand; reflections, ratings, and design choices written by the team |
  
 **Confirmation.** Each member confirms that the architecture, data model, priorities, and design rationale in this statement are the team's own.
  
