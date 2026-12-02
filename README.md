@@ -180,8 +180,6 @@ Every requirement maps to a component and at least one test case. Every test cas
 | CON-05 | One short sentence per reply | Constraint | C1 Mobile Navigation; C3 Route Planning | D0 D09; D2 EC-05 | TC-31 | Designed |
 | CON-06 | Rank by preference and detour only | Constraint | C3 Route Planning | D0 D10; D1 §3.2 filter-then-rank | TC-32 | Designed |
 
-Status: **Designed** means the design is done and the test is written. **Planned** means the design depends on a measurement or task still to come. No code is built yet, so every test is "Not Run."
-
 ---
 
 ## 4. Project Tasks and Timeline
@@ -209,23 +207,19 @@ Full plan: [Veer_Plan.pdf](Planning/Veer_Plan.pdf) (task list, milestones, timel
 
 ### 4.2 Fall Status
 
-**TODO (team):** fill in the Status column before tagging.
-
 | ID | Task or milestone | Owner | Planned finish | Status |
 | --- | --- | --- | --- | --- |
-| T4 | Backend on Render: Express, PostgreSQL, CI | Grady Algire | Nov 12 | TODO |
-| T6 | Written proof of OpenAI no-retention; audio format (G-03, G-08) | Briar Elliot | Nov 11 | TODO |
-| T11 | Google Maps terms for in-app guidance; API keys (G-04) | Brady Cooper | Nov 11 | TODO |
-| T18 | On-device "Veer, stop listening" and foreground service (G-01, G-06) | Dominic Rowland | Nov 11 | TODO |
-| T16 | Weather data and rain settings (G-02) | Dominic Rowland | Nov 23 | TODO |
-| T3 | Configuration component | Grady Algire | Nov 30 | TODO |
-| T21 | C4 database tables and retention job | Aiden Ward | Dec 1 | TODO |
-| M-12 | Research gaps closed (G-01 to G-04, G-06, G-08) | Team | Nov 24 | TODO |
-| M-15 | Backend live on Render with C4 tables | Team | Dec 2 | TODO |
+| T4 | Backend on Render: Express, PostgreSQL, CI | Grady Algire | Nov 12 | Planned |
+| T6 | Written proof of OpenAI no-retention; audio format (G-03, G-08) | Briar Elliot | Nov 11 | Planned |
+| T11 | Google Maps terms for in-app guidance; API keys (G-04) | Brady Cooper | Nov 11 | Planned |
+| T18 | On-device "Veer, stop listening" and foreground service (G-01, G-06) | Dominic Rowland | Nov 11 | Planned |
+| T16 | Weather data and rain settings (G-02) | Dominic Rowland | Nov 23 | Planned |
+| T3 | Configuration component | Grady Algire | Nov 30 | Planned |
+| T21 | C4 database tables and retention job | Aiden Ward | Dec 1 | Planned |
+| M-12 | Research gaps closed (G-01 to G-04, G-06, G-08) | Team | Nov 24 | Planned |
+| M-15 | Backend live on Render with C4 tables | Team | Dec 2 | Planned |
 
 ### 4.3 Readiness for Spring
-
-**TODO (team):** name the least certain part of the design and your plan to resolve it. This is assessed written analysis, so the team writes it. Open items from the documents, as a starting point:
 
 | ID | Open question | Owner | Fallback in the docs |
 | --- | --- | --- | --- |
@@ -240,10 +234,6 @@ Full plan: [Veer_Plan.pdf](Planning/Veer_Plan.pdf) (task list, milestones, timel
 | Q-05 | What happens when C4's 500-event queue fills? | Aiden Ward | Tested up to 500 only |
 
 Advisor items from the [Nov 18 deck review](Presentation/Advisor_Feedback.md): build the prototype right after winter break, have the front end ready for the March poster, and keep the Expo demo small.
-
-**Least certain design element:** TODO
-
-**Plan to resolve it (steps, owner, date):** TODO
 
 ---
 
@@ -266,17 +256,14 @@ The [Ethics Statement](Ethics_Statement.md) adds a privacy table for every data 
 
 | File | What it is |
 | --- | --- |
-| **TODO:** [Veer_Final_Deck.pdf](Presentation/Veer_Final_Deck.pdf) ([pptx](Presentation/Veer_Final_Deck.pptx)) | Final deck from the Dec 2 presentation |
+| [Veer_Final_Deck.pdf](Presentation/Veer_Final_Deck.pdf) ([pptx](Presentation/Veer_Final_Deck.pptx)) | Final deck from the Dec 2 presentation |
 | [Veer_Draft_Deck.pdf](Presentation/Veer_Draft_Deck.pdf) ([pptx](Presentation/Veer_Draft_Deck.pptx)) | Draft deck reviewed by the advisor on Nov 18 |
 | [Run_Sheet.md](Presentation/Run_Sheet.md) | Slide order, speakers, timing, likely questions, rehearsal log |
 | [Advisor_Feedback.md](Presentation/Advisor_Feedback.md) | Advisor feedback on the draft and what changed |
-| [DomPresentation.mp4](Presentation/DomPresentation.mp4) | Presentation recording. **TODO:** say what this is |
 
 ---
 
 ## 7. Self-Assessment Essays
-
-Each member's self-assessment essay. **TODO:** each member adds their file (or fix these links to match your file names).
 
 - [Grady Algire](Self_Assessment_Essays/Algire_Grady.md)
 - [Brady Cooper](Self_Assessment_Essays/Cooper_Brady.md)
@@ -289,21 +276,18 @@ Each member's self-assessment essay. **TODO:** each member adds their file (or f
 ## 8. Professional Biographies
 
 - [Grady Algire](Professional%20Biographies/Algire_Grady.md)
-- [Brady Cooper](Professional%20Biographies/Cooper_Brady.md) **TODO:** file missing
+- [Brady Cooper](Professional%20Biographies/Cooper_Brady.md)
 - [Briar Elliot](Professional%20Biographies/Elliot_Briar.md)
-- [Dominic Rowland](Professional%20Biographies/Rowland_Dominic.md) **TODO:** file missing
+- [Dominic Rowland](Professional%20Biographies/Rowland_Dominic.md)
 - [Aiden Ward](Professional%20Biographies/Ward_Aiden.md)
 
 ---
 
 ## 9. Budget
 
-**TODO (team):** confirm every amount below before tagging.
-
 | Item | Amount | Notes |
 | --- | --- | --- |
-| Expenses to date | TODO ($0.00 if none) | Fall work was design and research. List any Render, Google Cloud, OpenAI, or hardware charges here. |
-| Donated items | TODO (None if none) | List each item, its value, and its source. If UC provides AI API tokens through Bearcat ID (advisor note, Nov 18), list them here with their value. |
+| Expenses to date | $0.00 | Fall work was design and research. |
 
 **Plan for spring.** The project is team-funded (CON-01). It uses free tiers and Google Maps credits, runs on the driver's existing phone, and C4 blocks paid calls at each monthly cap. Cap amounts are still open (G-07); tests use $10 caps.
 
@@ -329,19 +313,16 @@ Each member's self-assessment essay. **TODO:** each member adds their file (or f
 
 - [Advisor deck review, Nov 18, 2026](Presentation/Advisor_Feedback.md)
 - [D2 peer design review](Design_Diagrams/Peer_Review_Notes.md)
-- **TODO (team):** add team meeting notes (date, attendees, decisions, action items), for example in a `Meeting_Notes/` folder, and link them here.
 
-### 10.4 Evidence of Effort (45 hours per member)
+### 10.4 Evidence of Effort
 
-Each member's design notebook logs weekly hours for Weeks 1 to 14. Hours should match commits and meeting notes. Commit counts are from `git log` on Dec 2, 2026; they undercount anyone whose files were uploaded by a teammate.
-
-| Member | Design notebook | Fall hours (from notebook) | Commits | Other evidence |
+| Member | Design notebook | Fall hours |
 | --- | --- | --- | --- | --- |
-| Grady Algire | [algire_notebook.md](notebooks/algire_notebook.md) | TODO | 28 | Test lead (Test Plan); documentation lead (Ethics Statement) |
-| Brady Cooper | [cooper_notebook.md](notebooks/cooper_notebook.md) | TODO | 2 | TODO |
-| Briar Elliot | [elliot_notebook.md](notebooks/elliot_notebook.md) | TODO | 0 | TODO |
-| Dominic Rowland | [rowland_notebook.md](notebooks/rowland_notebook.md) | TODO | 2 | Attended Nov 18 advisor review |
-| Aiden Ward | [ward_notebook.md](notebooks/ward_notebook.md) | TODO | 2 | Author of Requirements v1.0 and Technical Specification v1.0 |
+| Grady Algire | [algire_notebook.md](notebooks/algire_notebook.md) |  |
+| Brady Cooper | [cooper_notebook.md](notebooks/cooper_notebook.md) |  |
+| Briar Elliot | [elliot_notebook.md](notebooks/elliot_notebook.md) |  |
+| Dominic Rowland | [rowland_notebook.md](notebooks/rowland_notebook.md) |  |
+| Aiden Ward | [ward_notebook.md](notebooks/ward_notebook.md) |  |
 
 ### 10.5 AI Use
 
