@@ -198,4 +198,4 @@
 
 ## Summary
 
-This semester I spent 54 hours on Veer, and I did most of the team's planning, writing, and documentation. I created and managed our GitHub repo and made 28 of its 34 commits, including the user stories, project plan, test plan, ethics statement, and presentation files. I was the test lead, the documentation lead, and the timekeeper for our presentation, and I put together the final design report. Most of my hours went into the presentation and the project plan.
+This semester I spent 54 hours on Veer, and I did most of the team's planning, writing, and documentation. I created and managed our GitHub repo and made 33 of its 39 commits, including the user stories, project plan, test plan, ethics statement, and presentation files. I was the test lead, the documentation lead, and the timekeeper for our presentation, and I put together the final design report. Most of my hours went into the presentation and the project plan.
